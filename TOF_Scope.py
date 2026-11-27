@@ -214,7 +214,7 @@ def build_command(group, setpoint, kp, ki, kd):
 
 def main():
     root = tk.Tk()
-    root.title("PID-Scope | V 1.0 (c) DHBW Stuttgart - Mechatronik - Prof. Tobias Flämig")
+    root.title("PID-Scope | V 1.1 (c) DHBW Stuttgart - Mechatronik - Prof. Tobias Flämig")
     root.geometry("1000x700")
 
     port_var = tk.StringVar()
