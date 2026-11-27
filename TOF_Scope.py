@@ -181,10 +181,10 @@ def calculate_setpoint(base_height, factor, modulation):
 def parse_gain(value, name):
     normalized = value.strip().replace(",", ".")
     if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)", normalized):
-        raise ValueError(f"{name}: Zahl mit maximal zwei Nachkommastellen eingeben")
+        raise ValueError(f"{name}: Zahl mit maximal drei Nachkommastellen eingeben")
 
     try:
-        raw_value = Decimal(normalized) * 100
+        raw_value = Decimal(normalized) * 1000
     except InvalidOperation as exc:
         raise ValueError(f"{name}: ungültiger Zahlenwert") from exc
 
@@ -194,8 +194,8 @@ def parse_gain(value, name):
         or not -32768 <= raw_value <= 32767
     ):
         raise ValueError(
-            f"{name} muss zwischen -327,68 und 327,67 liegen "
-            "und darf höchstens zwei Nachkommastellen haben"
+            f"{name} muss zwischen -32,768 und 32,767 liegen "
+            "und darf höchstens drei Nachkommastellen haben"
         )
     return int(raw_value)
 
@@ -267,9 +267,9 @@ def main():
     parameter_fields = (
         ("Nullhöhe (0–300 mm)", setpoint_var, 7),
         ("Faktor (mm)", factor_var, 7),
-        ("KP (-327,68–327,67)", kp_var, 9),
-        ("KI (-327,68–327,67)", ki_var, 9),
-        ("KD (-327,68–327,67)", kd_var, 9),
+        ("KP (-32,768–32,767)", kp_var, 9),
+        ("KI (-32,768–32,767)", ki_var, 9),
+        ("KD (-32,768–32,767)", kd_var, 9),
     )
     parameter_entries = []
     for label, variable, width in parameter_fields:
